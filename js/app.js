@@ -202,6 +202,8 @@ function swapInPlan(oldId, newId) {
   const dp = dayPlan();
   Store.setPref('dayPlan', { ...dp, ids: dp.ids.map((id) => (id === oldId ? newId : id)) });
 }
+/** Ćwiczenia, na które można wymienić pozycję planu: spoza dzisiejszego planu, dziś jeszcze niewykonane. */
+const swapOptions = (plan = getPlan()) => EXERCISES.filter((e) => e.id !== FIRST_IN_PLAN && !plan.includes(e.id) && !Store.doneToday(e.id));
 let currentEx = null; // id otwartego ćwiczenia (do przycisku „Następnie”)
 
 /* ---------- Wspólne elementy UI ---------- */
@@ -255,12 +257,13 @@ function screen(title, ex) {
       const plan = getPlan();
       swapList.replaceChildren(
         h('p', { class: 'label' }, 'Wymień w planie dnia na:'),
-        ...EXERCISES.filter((e) => e.id !== FIRST_IN_PLAN && !plan.includes(e.id)).map((e) => h('button', {
+        // Tylko ćwiczenia spoza dzisiejszego planu i jeszcze dziś niewykonane.
+        ...swapOptions(plan).map((e) => h('button', {
           class: 'pick', onclick: () => { swapInPlan(ex.id, e.id); location.hash = `#/ex/${e.id}`; },
-        }, h('span', { class: 'ico' }, e.icon), h('span', {}, e.name), Store.doneToday(e.id) ? h('small', { class: 'muted' }, 'dziś ✓') : null)));
+        }, h('span', { class: 'ico' }, e.icon), h('span', {}, e.name))));
       swapList.hidden = false;
     } }, '⇄ Zmień ćwiczenie');
-    const canSwap = () => ex.id !== FIRST_IN_PLAN && getPlan().includes(ex.id) && !Store.doneToday(ex.id);
+    const canSwap = () => ex.id !== FIRST_IN_PLAN && getPlan().includes(ex.id) && !Store.doneToday(ex.id) && swapOptions().length > 0;
     const hero = h('div', { class: 'ex-hero' }, demo.el,
       h('div', { class: 'hero-links' },
         h('button', { class: 'link', onclick: () => openTutorial(ex, h) }, '▶ Samouczek'),
