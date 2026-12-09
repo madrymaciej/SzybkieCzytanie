@@ -639,12 +639,11 @@ html.standalone { --safari-bar: 0px; }
   font-size: clamp(13px, calc(100cqi / var(--n, 5) * .42), 30px); font-weight: 500; }
 .side-grid .side-spot { background: var(--spot-bg); border: 1.5px solid var(--spot-line); color: var(--text); font-weight: 700; }
 .side-grid .side-dot { color: var(--text); font-weight: 900; }
-.side-btn { background: var(--ok); color: #fff; border-color: transparent; transition: box-shadow .2s; }
-.side-btn.flash-ok { box-shadow: 0 0 0 4px var(--same-bg); }
-.side-btn.flash-bad { box-shadow: 0 0 0 4px var(--bad); }
+.side-wrap .side-grid { transition: box-shadow .2s; }
+.side-wrap.flash-ok .side-grid { box-shadow: 0 0 0 3px var(--ok); }
+.side-wrap.flash-bad .side-grid { box-shadow: 0 0 0 3px var(--bad); }
 @media (orientation: landscape) and (max-height: 560px) {
   .side-grid { width: auto; height: calc(var(--fh) - 10px); }
-  .in-session .stage > .side-btn { flex-basis: auto; width: 240px; min-height: 90px; }
 }
 .d-side { display: grid; grid-template-columns: repeat(var(--n), 26px); gap: 2px; }
 .d-side span, .d-side b { height: 26px; display: grid; place-items: center; font-size: 14px; color: var(--muted); border-radius: 6px; }

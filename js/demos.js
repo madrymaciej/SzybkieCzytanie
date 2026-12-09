@@ -72,7 +72,7 @@ export function makeDemo(id, h) {
           verdict.textContent = ''; verdict.className = 'd-verdict';
         } else if (t === 12) {
           const s = grid.dataset.same === '1';
-          verdict.textContent = s ? 'takie same — czekaj' : '≠ różnica — stuknij!'; verdict.className = `d-verdict ${s ? 'same' : 'diff'}`;
+          verdict.textContent = s ? '= takie same' : '≠ różne'; verdict.className = `d-verdict ${s ? 'same' : 'diff'}`;
         }
       };
       break;

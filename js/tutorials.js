@@ -73,10 +73,10 @@ const sideGrid = (h, spotLetter, oddLetter) => {
 const TUTORIALS = {
   boczne: (h) => [
     { title: 'Patrz na środek', visual: () => sideGrid(h, 'A'), text: 'Patrz na kropkę i dostrzegaj cztery żółte litery za pomocą widzenia peryferyjnego.' },
-    { title: 'Poczekaj, gdy litery są takie same', visual: () => sideGrid(h, 'A'), text: 'Wszystkie cztery żółte litery to A, więc nie stukaj. Stuknij Dalej, aby zobaczyć różnicę.',
-      example: { label: 'Przykład: poczekaj, nie stukaj', button: 'Znaleziono różnicę', kind: 'wait' } },
-    { title: 'Stuknij, gdy litera się różni', visual: () => sideGrid(h, 'A', 'B'), text: 'Jedna żółta litera to B. Stuknij „Znaleziono różnicę”, gdy cztery żółte litery nie są wszystkie takie same.',
-      task: (unlock) => h('button', { class: 'btn big wide side-btn', onclick: (e) => { e.currentTarget.disabled = true; e.currentTarget.textContent = '✓ Znaleziono różnicę'; unlock(); } }, 'Znaleziono różnicę') },
+    { title: 'Takie same — prawy przycisk', visual: () => sideGrid(h, 'A'), text: 'Wszystkie cztery żółte litery to A, więc odpowiedź to „= Takie same” (prawy przycisk).',
+      task: (unlock) => sameDiffTask(h, true, unlock) },
+    { title: 'Różne — lewy przycisk', visual: () => sideGrid(h, 'A', 'B'), text: 'Jedna żółta litera to B. Gdy żółte litery nie są wszystkie takie same, stuknij „≠ Różne” (lewy przycisk).',
+      task: (unlock) => sameDiffTask(h, false, unlock) },
   ],
   niepary: (h) => {
     const tile = (a, b, cls = '') => h('div', { class: `np-tile static ${cls}` }, h('span', {}, a), h('span', {}, b));

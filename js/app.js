@@ -763,10 +763,10 @@ ex({
 /* ---------- 2c. Widzenie boczne ---------- */
 ex({
   id: 'boczne', group: 'Pole widzenia', icon: '⌖', name: 'Widzenie boczne',
-  short: 'Cztery żółte litery na brzegach — wszystkie takie same?',
-  how: 'Patrz na kropkę w środku siatki. Cztery żółte pola leżą na brzegach: u góry, na dole, po lewej i po prawej. Gdy żółte litery NIE są wszystkie takie same — stuknij „Znaleziono różnicę”. Gdy są takie same — nie stukaj, poczekaj na kolejny zestaw. Zestawy zmieniają się same.',
-  score: 'Liczba trafnych decyzji w 1 minutę: stuknięcie przy różnicy i wstrzymanie się, gdy litery są takie same. Fałszywe stuknięcie i przeoczona różnica to błędy.',
-  why: 'Żółte pola są daleko od punktu fiksacji, więc rozpoznajesz je wyłącznie widzeniem peryferyjnym, a otaczające losowe litery utrudniają zadanie (tzw. zatłoczenie wzrokowe). Decyzja „stukam / czekam” uczy szybkiego, kontrolowanego reagowania na to, co widać kątem oka.',
+  short: 'Cztery żółte litery na brzegach — takie same czy różne?',
+  how: 'Patrz na kropkę w środku siatki. Cztery żółte pola leżą na brzegach: u góry, na dole, po lewej i po prawej. Oceń jak najszybciej: „Takie same” (prawy przycisk), gdy wszystkie cztery żółte litery są identyczne, albo „Różne” (lewy przycisk), gdy jedna się różni. Po odpowiedzi od razu pojawia się kolejny zestaw; zestaw bez odpowiedzi w wyznaczonym czasie liczy się jako błąd.',
+  score: 'Liczba trafnie ocenionych zestawów w 1 minutę. Błędy: zła ocena („Różne” przy identycznych literach albo „Takie same” przy różnicy) i brak odpowiedzi w czasie.',
+  why: 'Żółte pola są daleko od punktu fiksacji, więc rozpoznajesz je wyłącznie widzeniem peryferyjnym, a otaczające losowe litery utrudniają zadanie (tzw. zatłoczenie wzrokowe). Szybka decyzja „takie same / różne” uczy szybkiego, kontrolowanego reagowania na to, co widać kątem oka.',
   run(body, signal) {
     const MAX = 12;
     const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -778,21 +778,22 @@ ex({
     const go = () => session(body, signal, {
       id: 'boczne', name: 'Widzenie boczne', unit: 'trafień', onSetup: setup,
       level: { key: 'boczne', max: MAX },
-      lines: (x) => [x.missed || x.falseAlarms ? `Przeoczone różnice: ${x.missed || 0} · fałszywe stuknięcia: ${x.falseAlarms || 0}` : ''],
+      lines: (x) => [x.missed || x.falseAlarms || x.timeouts ? `Przeoczone różnice: ${x.missed || 0} · fałszywe „Różne”: ${x.falseAlarms || 0} · bez odpowiedzi: ${x.timeouts || 0}` : ''],
       async start(stage, api) {
-        Object.assign(api.extra, { missed: 0, falseAlarms: 0 });
+        Object.assign(api.extra, { missed: 0, falseAlarms: 0, timeouts: 0 });
         let trial = null;
         const grid = h('div', { class: 'side-grid' });
-        const btn = h('button', { class: 'btn big wide side-btn', onpointerdown: (e) => {
-          e.preventDefault();
+        const wrap = h('div', { class: 'side-wrap' }, grid);
+        // „Różne” po lewej, „Takie same” po prawej — jak w Macierzy liter.
+        const judge = (sameAnswer) => {
           if (!api.alive || !trial || trial.done) return;
           trial.done = true;
-          const good = !trial.same;
-          if (!good) api.extra.falseAlarms++;
-          api.answer(good); flash(btn, good);
+          const good = sameAnswer === trial.same;
+          if (!good) { if (trial.same) api.extra.falseAlarms++; else api.extra.missed++; }
+          api.answer(good); flash(wrap, good);
           trial.resolve();
-        } }, 'Znaleziono różnicę');
-        stage.replaceChildren(h('div', { class: 'side-wrap' }, grid), h('p', { class: 'muted small center-text' }, 'Stuknij, gdy żółte litery nie są wszystkie takie same.'), btn);
+        };
+        stage.replaceChildren(wrap, sameDiff(judge));
         while (api.alive) {
           const L = api.level; const p = params(L); const n = p.size; const mid = (n - 1) / 2;
           const base = pick([...ABC]); const same = Math.random() < 0.5;
@@ -805,15 +806,14 @@ ex({
             if (spots.includes(i)) return h('span', { class: 'side-spot' }, i === oddSpot ? odd : base);
             return h('span', {}, pick([...ABC].filter((c) => c !== base && c !== odd)));
           }));
-          let resolve; const tapped = new Promise((r) => { resolve = r; });
+          let resolve; const answered = new Promise((r) => { resolve = r; });
           trial = { same, done: false, resolve };
-          await Promise.race([api.sleep(p.show), tapped]);
+          await Promise.race([api.sleep(p.show), answered]);
           if (!api.alive) return;
-          if (!trial.done) { // brak stuknięcia: dobrze, jeśli litery były takie same
+          if (!trial.done) { // brak odpowiedzi w czasie = błąd
             trial.done = true;
-            if (!same) api.extra.missed++;
-            api.answer(same);
-            if (!same) flash(btn, false);
+            api.extra.timeouts++;
+            api.answer(false); flash(wrap, false);
           }
           await api.sleep(250);
         }
