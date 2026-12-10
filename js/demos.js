@@ -152,8 +152,8 @@ export function makeDemo(id, h) {
       let num = '';
       step = (k) => {
         const t = k % 34;
-        if (t === 1) { num = String(100 + Math.floor(Math.random() * 900)) + Math.floor(Math.random() * 10); disp.textContent = '+'; disp.classList.remove('typing'); caption.textContent = ''; }
-        else if (t === 4) { disp.textContent = num; caption.textContent = 'zapamiętaj'; }
+        if (t === 1) { num = String(100 + Math.floor(Math.random() * 900)) + Math.floor(Math.random() * 10); disp.textContent = ''; disp.classList.remove('typing'); disp.classList.add('cue'); caption.textContent = ''; }
+        else if (t === 4) { disp.classList.remove('cue'); disp.textContent = num; caption.textContent = 'zapamiętaj'; }
         else if (t === 11) { disp.textContent = ''; disp.classList.add('typing'); caption.textContent = 'wpisz z pamięci'; }
         else if (t >= 14 && t < 14 + 4 * 3 && (t - 14) % 3 === 0) disp.textContent = num.slice(0, (t - 14) / 3 + 1);
         else if (t === 28) { disp.classList.remove('typing'); disp.textContent = '✓'; }

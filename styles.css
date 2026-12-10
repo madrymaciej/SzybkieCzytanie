@@ -505,7 +505,9 @@ button, .cell, .keypad { -webkit-touch-callout: none; -webkit-user-select: none;
 
 /* Zapamiętaj liczbę: wpisywanie w tym samym polu, klawiatura zawsze na miejscu */
 .flash.typing { border-color: var(--accent); }
-.flash.typing::after { content: ''; display: inline-block; width: 2px; height: 1em; margin-left: 4px; background: var(--accent); animation: caret 1s steps(1) infinite; }
+.flash.typing::after, .flash.cue::after, .d-flash.cue::after, .d-flash.typing::after { content: ''; display: inline-block; width: 2px; height: 1em; margin-left: 4px; background: var(--accent); animation: caret 1s steps(1) infinite; }
+.flash.cue, .d-flash.cue { display: flex; align-items: center; justify-content: center; }
+.flash.cue::after, .d-flash.cue::after { margin-left: 0; }
 @keyframes caret { 50% { opacity: 0; } }
 .keypad.locked { opacity: .45; pointer-events: none; }
 .flash.typing { display: flex; align-items: center; justify-content: center; }

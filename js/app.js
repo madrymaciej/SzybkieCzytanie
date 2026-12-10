@@ -1234,7 +1234,8 @@ ex({
           const len = api.level + 2;
           status.replaceChildren(h('span', { class: 'muted' }, `${len} cyfr`));
           lock(true); show.classList.remove('typing');
-          show.textContent = '+'; await api.sleep(600);
+          // Sygnał „uwaga, zaraz liczba”: pionowa kreska jak przy wpisywaniu (zamiast „+”).
+          show.textContent = ''; show.classList.add('cue'); await api.sleep(600); show.classList.remove('cue');
           let n = String(rand(1, 9));
           while (n.length < len) n += rand(0, 9);
           show.textContent = n.replace(/(\d{3})(?=\d)/g, '$1 ');
