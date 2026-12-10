@@ -1,7 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#0f1115"/>
-  <circle cx="256" cy="256" r="200" fill="none" stroke="#3b82f6" stroke-width="12" opacity=".3"/>
-  <circle cx="256" cy="256" r="142" fill="none" stroke="#3b82f6" stroke-width="14" opacity=".55"/>
-  <circle cx="256" cy="256" r="84" fill="none" stroke="#60a5fa" stroke-width="16"/>
-  <circle cx="256" cy="256" r="24" fill="#f43f5e"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient></defs>
+  <rect width="1024" height="1024" fill="url(#g)"/>
+  <g stroke="#bfdbfe" stroke-width="30" stroke-linecap="round" opacity=".75">
+    <line x1="110" y1="430" x2="230" y2="430"/><line x1="70" y1="520" x2="230" y2="520"/><line x1="130" y1="610" x2="230" y2="610"/>
+  </g>
+  <path d="M532 330 C 450 280 360 270 280 285 L 280 735 C 360 720 450 730 532 780 Z" fill="#fff"/>
+  <path d="M532 330 C 614 280 704 270 800 285 L 800 735 C 704 720 614 730 532 780 Z" fill="#e0ecff"/>
+  <g stroke="#93c5fd" stroke-width="18" stroke-linecap="round">
+    <line x1="330" y1="400" x2="480" y2="420"/><line x1="330" y1="470" x2="480" y2="490"/><line x1="330" y1="540" x2="480" y2="560"/><line x1="330" y1="610" x2="440" y2="625"/>
+    <line x1="584" y1="420" x2="750" y2="400"/><line x1="584" y1="490" x2="750" y2="470"/><line x1="584" y1="560" x2="750" y2="540"/><line x1="584" y1="625" x2="700" y2="610"/>
+  </g>
 </svg>
